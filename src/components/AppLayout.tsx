@@ -10,8 +10,8 @@ export function AppLayout() {
   return (
     <div className="flex min-h-screen min-h-dvh">
       <Sidebar />
-      <div className="flex min-h-screen min-h-dvh flex-1 flex-col">
-        <main className={`mx-auto w-full max-w-7xl flex-1 px-4 pb-40 pt-4 md:px-8 md:pt-8 ${hasPlayer ? '' : 'pb-24'}`}>
+      <div className="flex min-h-screen min-h-dvh min-w-0 flex-1 flex-col">
+        <main className={`mx-auto w-full max-w-7xl flex-1 app-content ${hasPlayer ? 'with-player' : ''}`}>
           <Outlet />
         </main>
       </div>

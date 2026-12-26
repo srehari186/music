@@ -1,0 +1,94 @@
+/* Waveora | warm light on smoked glass */
+:root {
+  --glint: linear-gradient(125deg, #fff2, transparent 32%, #ffffff04 63%, #ffcbd51c);
+  --rim: inset 0 1px 0 #ffffff42, inset 1px 0 0 #ffffff17,
+    inset 0 -1px 0 #ffffff20, inset 0 0 16px #ffffff06;
+  --frost: blur(24px) saturate(165%);
+}
+body { background: #0b070f; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 95% 58% at 108% -6%, transparent 52%, #ffb39b80 52.4%, #ff503b40 53%, transparent 63%),
+    radial-gradient(ellipse 110% 65% at -25% 95%, transparent 58%, #aa74ff40 58.5%, #6b44de26 60%, transparent 74%),
+    radial-gradient(ellipse 85% 58% at 100% 8%, #bf372c, #74132e99 43%, transparent 85%),
+    radial-gradient(ellipse 80% 65% at -8% 80%, #4c286e, transparent 86%),
+    linear-gradient(145deg, #39111f, #130b18 52%, #210d19);
+}
+
+.glass, .card-hover, .liquid-search, .quick-links a,
+.app-content .rounded-2xl:is(.bg-panel\/60,.bg-panel\/40),
+.transport-glass, .mini-player, .liquid-nav, aside[aria-label="Primary"] {
+  background: var(--glint), rgba(30, 17, 32, .87);
+  border-color: #ffffff2b;
+  box-shadow: var(--rim), 0 10px 26px #07020d30;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .liquid-search, .transport-glass, .mini-player, .liquid-nav,
+  aside[aria-label="Primary"] {
+    background-color: rgba(32, 16, 32, .46);
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
+  }
+  /* Keep long lists lightweight by sharing the background lighting. */
+  .card-hover, .quick-links a, .app-content .rounded-2xl:is(.bg-panel\/60,.bg-panel\/40) {
+    background-color: #24142383;
+  }
+  .mini-player, .liquid-nav, .player-popup .glass, [role="dialog"] .glass {
+    background-color: rgba(18, 11, 23, .76);
+    box-shadow: var(--rim), 0 9px 30px #08030e75;
+  }
+}
+.auth-glass input { background: #1009166b; border-color: #ffffff29; }
+.liquid-search:focus-within, .auth-glass input:focus {
+  border-color: #ff988a;
+  box-shadow: var(--rim), 0 0 0 3px #ff73661f;
+}
+.liquid-search input::placeholder, .auth-glass input::placeholder { color: #ffffffa6; }
+.quick-links > *, .transport-glass, .liquid-search { border-radius: 2rem; }
+.transport-glass { padding: .4rem; border: 1px solid #ffffff30; }
+.quick-links button, .mini-player button.bg-white, .transport-glass button.bg-white {
+  background: linear-gradient(165deg, white 12%, #ffe7e2 78%, #ffd2cb);
+  box-shadow: inset 0 2px 3px white, 0 3px 14px #ff8a7b40;
+}
+.quick-links a svg { color: #ffad92; }
+.liquid-nav {
+  left: max(.5rem, env(safe-area-inset-left));
+  right: max(.5rem, env(safe-area-inset-right));
+  bottom: calc(.5rem + var(--safe-bottom));
+  border: 1px solid #ffffff30;
+  border-radius: 2.5rem;
+}
+.liquid-nav .mobile-tabs { padding-inline: .55rem; }
+.liquid-nav a:not([aria-current]) { color: #ffffffb8; }
+.liquid-nav [aria-current] span {
+  background: linear-gradient(160deg, #ff896b, #e52a47 56%, #a61744);
+  box-shadow: var(--rim), 0 3px 14px #ff3d535c;
+}
+@media (max-width: 1023.98px) {
+  .mini-player {
+    bottom: calc(var(--tabs) + var(--safe-bottom) + 1.125rem);
+    border-radius: 1.5rem;
+  }
+  .player-popup { bottom: calc(var(--tabs) + var(--safe-bottom) + var(--player-space) + .875rem); }
+}
+@media (hover: hover) {
+  .quick-links a:hover, .card-hover:hover {
+    background-color: #64304599;
+    border-color: #ffffff61;
+    box-shadow: var(--rim), 0 10px 28px #12051055;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body::before { display: none; }
+  .glass, .card-hover, .liquid-search, .quick-links a, .mini-player,
+  .transport-glass, .liquid-nav, aside[aria-label="Primary"], .app-content .rounded-2xl:is(.bg-panel\/60,.bg-panel\/40) {
+    background-color: #211521 !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -13,7 +13,7 @@ export function SearchBar({
   const [focused, setFocused] = useState(false)
   return (
     <div
-      className={`flex items-center gap-2 rounded-2xl border bg-panel/80 px-4 py-3 transition ${
+      className={`liquid-search flex items-center gap-2 rounded-2xl border bg-panel/80 px-4 py-3 transition ${
         focused ? 'border-primary/60 shadow-glow' : 'border-line'
       }`}
     >

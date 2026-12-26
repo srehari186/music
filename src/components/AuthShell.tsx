@@ -39,7 +39,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
       </div>
 
       <div className="flex items-center justify-center px-4 py-10 sm:px-8">
-        <div className="w-full max-w-md">
+        <div className="glass auth-glass min-w-0 w-full max-w-md rounded-3xl p-4 sm:p-8">
           <Link to="/" className="mb-8 flex items-center gap-2.5 lg:hidden" aria-label="Waveora home">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-flame">
               <AudioLines className="h-5 w-5 text-white" />

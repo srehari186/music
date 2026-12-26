@@ -80,16 +80,16 @@ export function AdminDashboardPage() {
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className="rounded-2xl border border-line bg-panel/70 p-5" aria-label="Most played songs">
           <h2 className="font-display font-bold">Most played</h2>
           <div className="mt-4 space-y-3">
             {top.length === 0 && <p className="text-sm text-white/50">No songs yet.</p>}
             {top.map((s) => (
               <div key={s.id}>
-                <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center justify-between gap-2 text-sm">
                   <span className="truncate font-medium">{s.title} <span className="text-white/45">— {s.artist}</span></span>
-                  <span className="text-xs text-white/50">{formatCount(s.play_count)} plays</span>
+                  <span className="shrink-0 text-xs text-white/50">{formatCount(s.play_count)} plays</span>
                 </div>
                 <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/8 bg-white/5">
                   <div className="h-full rounded-full bg-gradient-to-r from-primary to-flame" style={{ width: `${((s.play_count ?? 0) / maxPlays) * 100}%` }} />

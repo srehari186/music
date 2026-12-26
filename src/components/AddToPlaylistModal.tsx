@@ -34,7 +34,7 @@ export function AddToPlaylistModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label={`Add ${song.title} to playlist`}>
+    <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/60 p-4" role="dialog" aria-modal="true" aria-label={`Add ${song.title} to playlist`}>
       <div className="glass w-full max-w-sm rounded-2xl p-5 shadow-card">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="flex items-center gap-2 font-display font-bold">

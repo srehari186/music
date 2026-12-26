@@ -127,18 +127,18 @@ export function PlaylistsPage() {
           {playlists.map((p) => (
             <div key={p.id} className="relative">
               <PlaylistCard playlist={p} />
-              <div className="mt-2 flex gap-2">
+              <div className="mt-2 flex flex-wrap gap-2">
                 <button
                   onClick={() => setEditing(p)}
                   aria-label={`Rename ${p.name}`}
-                  className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-white/8 bg-white/5 px-2 py-1.5 text-xs font-semibold text-white/70 hover:text-white focus-ring"
+                  className="flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg bg-white/8 bg-white/5 px-2 py-1.5 text-xs font-semibold text-white/70 hover:text-white focus-ring"
                 >
                   <Pencil className="h-3 w-3" /> Rename
                 </button>
                 <button
                   onClick={() => onDelete(p.id, p.name)}
                   aria-label={`Delete ${p.name}`}
-                  className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-white/5 px-2 py-1.5 text-xs font-semibold text-white/70 hover:bg-rose/20 hover:text-white focus-ring"
+                  className="flex min-h-10 flex-1 items-center justify-center gap-1 rounded-lg bg-white/5 px-2 py-1.5 text-xs font-semibold text-white/70 hover:bg-rose/20 hover:text-white focus-ring"
                 >
                   <Trash2 className="h-3 w-3" /> Delete
                 </button>
@@ -152,7 +152,7 @@ export function PlaylistsPage() {
       )}
 
       {editing && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="Rename playlist">
+        <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="Rename playlist">
           <form onSubmit={onRename} className="glass w-full max-w-sm rounded-2xl p-5">
             <h2 className="font-display font-bold">Rename playlist</h2>
             <label className="mt-4 block text-xs font-semibold text-white/60" htmlFor="edit-name">Name</label>

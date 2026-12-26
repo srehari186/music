@@ -86,7 +86,7 @@ export function HomePage() {
     return (
       <div className="space-y-10">
         <div className="glass rounded-3xl p-6 sm:p-8">
-          <div className="skeleton h-8 w-64 rounded-lg" />
+          <div className="skeleton h-8 w-64 max-w-full rounded-lg" />
           <div className="skeleton mt-2 h-4 w-40 rounded" />
         </div>
         <SkeletonCards count={10} />

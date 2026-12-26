@@ -151,7 +151,7 @@ export function NowPlaying({ open, onClose }: { open: boolean; onClose: () => vo
           <img
             src={song.cover_url || coverFallback(song.title, song.artist)}
             alt={`${song.title} cover art`}
-            className="mx-auto aspect-square w-full max-w-[280px] rounded-3xl object-cover shadow-card sm:max-w-[320px]"
+            className="mx-auto aspect-square w-full max-w-[min(280px,38dvh)] rounded-3xl object-cover shadow-card sm:max-w-[min(320px,40dvh)]"
             onError={(e) => {
               ;(e.target as HTMLImageElement).src = coverFallback(song.title, song.artist)
             }}
@@ -207,7 +207,7 @@ export function NowPlaying({ open, onClose }: { open: boolean; onClose: () => vo
         </div>
 
         {/* Controls */}
-        <div className="flex items-center justify-center gap-1 sm:gap-4">
+        <div className="transport-glass flex items-center justify-center gap-1 sm:gap-4">
           <button
             onClick={p.toggleShuffle}
             aria-label="Toggle shuffle"
@@ -284,7 +284,7 @@ export function NowPlaying({ open, onClose }: { open: boolean; onClose: () => vo
         {/* Recommended for this song */}
         {recommended.length > 0 && (
           <div>
-            <div className="mb-2 flex items-center justify-between gap-2">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/50">
                 <Wand2 className="h-4 w-4" /> Recommended
               </h2>

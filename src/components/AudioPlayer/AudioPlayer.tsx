@@ -34,10 +34,10 @@ export function AudioPlayer() {
   return (
     <>
       {p.playbackError && (
-        <div className="fixed inset-x-0 bottom-0 z-50 px-3 pb-36 md:pb-28" role="alert">
+        <div className="fixed inset-x-0 player-popup z-50 px-3" role="alert">
           <div className="mx-auto flex max-w-3xl items-start gap-3 rounded-2xl border border-amber-400/30 bg-[#241a08]/95 p-3 text-sm shadow-card">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden />
-            <p className="flex-1 text-amber-100">{p.playbackError}</p>
+            <p className="min-w-0 flex-1 break-words text-amber-100">{p.playbackError}</p>
             <button onClick={p.clearError} aria-label="Dismiss playback error" className="rounded p-1 text-amber-200 hover:text-white focus-ring">
               <X className="h-4 w-4" />
             </button>
@@ -46,7 +46,7 @@ export function AudioPlayer() {
       )}
 
       {queueOpen && (
-        <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-36 md:pb-28" role="dialog" aria-label="Up next queue">
+        <div className="fixed inset-x-0 player-popup z-40 px-3" role="dialog" aria-label="Up next queue">
           <div className="glass mx-auto max-h-72 max-w-3xl overflow-hidden rounded-2xl shadow-card">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <p className="flex items-center gap-2 text-sm font-semibold">
@@ -76,7 +76,7 @@ export function AudioPlayer() {
         </div>
       )}
 
-      <div className="fixed inset-x-2 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 overflow-hidden rounded-2xl border border-line bg-abyss/70 shadow-card backdrop-blur-xl backdrop-saturate-150 lg:inset-x-0 lg:bottom-0 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:border-t lg:shadow-none lg:pb-[env(safe-area-inset-bottom)]">
+      <div className="fixed inset-x-2 mini-player z-30 overflow-hidden rounded-2xl border border-line bg-abyss/95 shadow-card backdrop-blur-xl backdrop-saturate-150 lg:inset-x-0 lg:bottom-0 lg:rounded-none lg:border-x-0 lg:border-b-0 lg:border-t lg:shadow-none lg:pb-[env(safe-area-inset-bottom)]">
         {/* progress / fetch-loading bar. While streaming, the dim layer is
             fetched bytes (YouTube-style) and the bright layer is the playhead. */}
         <div className="group relative h-1 w-full bg-white/10" role="presentation">
@@ -104,7 +104,7 @@ export function AudioPlayer() {
             value={Math.min(p.currentTime, p.duration || 0)}
             onChange={(e) => p.seek(Number(e.target.value))}
             disabled={fetching && !p.streamSeekable}
-            className="wv-range absolute inset-x-0 -top-1.5 h-4 w-full opacity-0 transition group-hover:opacity-100 disabled:opacity-0"
+            className="wv-range absolute inset-x-0 top-0 h-4 w-full opacity-0"
             aria-valuetext={fetching && !p.streamSeekable ? 'Loading audio' : `${formatTime(p.currentTime)} of ${formatTime(p.duration)}`}
           />
         </div>
@@ -180,7 +180,7 @@ export function AudioPlayer() {
                 )}
               </div>
             ) : (
-              <div className="group/seek relative flex h-4 flex-1 items-center">
+              <div className="group/seek relative flex min-w-0 h-4 flex-1 items-center">
                 {fetching && p.loadProgress != null && (
                   <div className="absolute inset-x-0 h-1 overflow-hidden rounded-full bg-white/10" aria-hidden>
                     <div className="h-full rounded-full bg-white/25" style={{ width: `${Math.round(p.loadProgress * 100)}%` }} />

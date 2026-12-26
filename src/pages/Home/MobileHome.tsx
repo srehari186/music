@@ -92,22 +92,22 @@ export function MobileHome({
         <p className="mt-1 text-xs text-white/55">Fresh drops and featured albums, ready to play.</p>
       </div>
 
-      <SearchBar value={query} onChange={onQuery} placeholder="Filter albums by name or artist…" />
+      <SearchBar value={query} onChange={onQuery} placeholder="Album or artist…" />
 
       {/* Quick chips */}
-      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div className="quick-links grid grid-cols-2 gap-2 min-[520px]:grid-cols-4">
         {chips.map(({ to, label, Icon }) => (
           <Link
             key={to}
             to={to}
-            className="flex shrink-0 items-center gap-2 rounded-full border border-line bg-panel/80 px-4 py-2.5 text-sm font-semibold focus-ring"
+            className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-line bg-panel/80 px-2 py-2.5 text-sm font-semibold focus-ring"
           >
             <Icon className="h-4 w-4 text-flame" /> {label}
           </Link>
         ))}
         <button
           onClick={shuffleAll}
-          className="flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-black focus-ring"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-2 py-2.5 text-sm font-bold text-black focus-ring"
         >
           <Shuffle className="h-4 w-4" /> Shuffle
         </button>

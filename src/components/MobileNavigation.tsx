@@ -15,7 +15,7 @@ function Tab({
       to={to}
       aria-label={label}
       className={({ isActive }) =>
-        `flex flex-col items-center gap-1 rounded-xl px-2 py-1.5 text-[10px] font-semibold transition focus-ring ${
+        `flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold transition focus-ring ${
           isActive ? 'text-white' : 'text-white/50 hover:text-white'
         }`
       }
@@ -23,7 +23,7 @@ function Tab({
       {({ isActive }) => (
         <>
           <span
-            className={`grid h-7 w-14 place-items-center rounded-full transition ${
+            className={`grid h-7 w-full max-w-14 place-items-center rounded-full transition ${
               isActive ? 'bg-gradient-to-r from-primary to-primary-deep shadow-glow' : 'bg-transparent'
             }`}
           >
@@ -39,11 +39,10 @@ function Tab({
 export function MobileNavigation() {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-abyss/70 backdrop-blur-xl backdrop-saturate-150 lg:hidden"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      className="liquid-nav fixed z-40 lg:hidden"
       aria-label="Mobile"
     >
-      <div className="grid grid-cols-5 gap-1 px-3 pb-1 pt-2">
+      <div className="mobile-tabs grid grid-cols-5 gap-1">
         <Tab to="/home" label="Home">
           {() => <Home className="h-5 w-5" />}
         </Tab>

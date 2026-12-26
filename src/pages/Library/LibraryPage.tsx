@@ -52,7 +52,7 @@ export function LibraryPage() {
       />
 
       <section aria-label="Playlists">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 font-display text-xl font-bold">
             <ListMusic className="h-5 w-5 text-flame" /> Playlists ({playlists.length})
           </h2>
@@ -74,7 +74,7 @@ export function LibraryPage() {
       </section>
 
       <section aria-label="Liked songs preview">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 font-display text-xl font-bold">
             <Heart className="h-5 w-5 text-rose" /> Liked Songs ({liked.length})
           </h2>
@@ -107,7 +107,7 @@ export function LibraryPage() {
           <div className="rounded-2xl border border-line bg-panel/60 p-2">
             {history.map((h, i) => (
               <div key={h.id} className="flex items-center gap-2">
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <SongRow song={h.songs} context={history.map((x) => x.songs)} index={i} />
                 </div>
                 <span className="pr-3 text-[11px] text-white/35">{formatRelativeTime(h.played_at)}</span>
